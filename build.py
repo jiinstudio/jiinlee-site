@@ -141,12 +141,15 @@ cards = [
     ("miniko", "b6e9e674", "MINIKO (2026)", "Brand identity and e-commerce for a Korean culture store in Italy, built as one system across web and print.", "Brand & Product Designer", "Retail · Brand · Web · E-commerce · Pre-launch"),
     ("fundmatch", "1f90c375", "Fund Match (2022)", "Takes owners from finding the right fund to securing it, no sign-up needed.", "UX Designer", "Fintech · B2B · SME · App · Shipped"),
 ]
-home = '<section class="work-grid">' + "".join(
+words = "Product designer across banking, health and AI-driven services. I find the moments where people get lost and turn them into clear, trustworthy experiences.".split()
+hero = ('<section class="intro-hero"><p class="eyebrow">Jiin Lee · Product Designer (UX/UI)</p><h1 class="title">Clarity where it matters most.</h1>'
+        '<p class="desc" data-reveal>' + " ".join(f'<span class="w">{html.escape(w)}</span>' for w in words) + "</p></section>")
+home = hero + '<section class="work-grid">' + "".join(
     f'<a class="card" href="/{slug}/">{img(f"/images/home/{im}.webp", title, "thumb", 300, 300, lazy=i > 1)}<h2>{html.escape(title)}</h2><p class="desc">{html.escape(desc)}</p><p class="role">{html.escape(role)}</p><p class="tags">{html.escape(tags)}</p></a>'
     for i, (slug, im, title, desc, role, tags) in enumerate(cards)
 ) + "</section>"
 DESC_HOME = "Product designer moving to France, designing for trust and clarity in complex services like banking and health. EU work authorization."
-page("", "Jiin Lee | Product Designer", DESC_HOME, home, "work")
+page("", "Jiin Lee | Product Designer", DESC_HOME, home, "work", extra_js=True)
 
 # ================= ABOUT =================
 about = f"""<section class="about">
