@@ -40,7 +40,8 @@ main{padding-top:0}
 .site-footer .links span{margin:0 .7em}
 
 /* ---------- home ---------- */
-.intro-hero{height:588px;padding:169px 40px 0 max(200px,calc((100% - 980px) / 2 + 40px))}
+.hero-track .spacer{height:320px}
+.intro-hero{position:sticky;top:0;z-index:1;background:#fff;height:500px;padding:169px 40px 0 max(200px,calc((100% - 980px) / 2 + 40px))}
 .intro-hero .eyebrow{font-family:var(--mono);font-size:13px;line-height:20px;letter-spacing:3px;color:#999;margin:0 0 20px;text-transform:uppercase}
 .intro-hero .title{font-family:var(--sans);font-weight:500;font-size:60px;line-height:1.1;letter-spacing:-1.5px;color:var(--strong);margin:0 0 24px}
 .intro-hero .desc{font-size:22px;line-height:1.55;max-width:min(900px,100%);color:var(--strong)}
