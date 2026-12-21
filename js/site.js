@@ -5,8 +5,10 @@
   var w = p.querySelectorAll('.w'), n = w.length, ticking = false;
   function update() {
     ticking = false;
-    var range = Math.max(260, window.innerHeight * 0.45);
-    var prog = Math.min(1, Math.max(0, window.scrollY / range));
+    // the intro stays pinned while its track scrolls; words fill over that distance
+    var track = p.closest('.hero-track'), hero = p.closest('.intro-hero');
+    var range = Math.max(200, track.offsetHeight - hero.offsetHeight - 40);
+    var prog = Math.min(1, Math.max(0, (window.scrollY - track.offsetTop + 10) / range));
     for (var i = 0; i < n; i++) {
       var t = Math.min(1, Math.max(0, prog * n - i));
       w[i].style.opacity = (0.18 + 0.82 * t).toFixed(3);
