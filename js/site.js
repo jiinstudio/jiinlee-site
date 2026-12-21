@@ -1,3 +1,20 @@
+// Home: words of the intro darken one by one as the page scrolls.
+(function () {
+  var p = document.querySelector('[data-reveal]');
+  if (!p) return;
+  var w = p.querySelectorAll('.w'), n = w.length, ticking = false;
+  function update() {
+    ticking = false;
+    var range = Math.max(260, window.innerHeight * 0.45);
+    var prog = Math.min(1, Math.max(0, window.scrollY / range));
+    for (var i = 0; i < n; i++) {
+      var t = Math.min(1, Math.max(0, prog * n - i));
+      w[i].style.opacity = (0.18 + 0.82 * t).toFixed(3);
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
 // Lightbox for photo pages + carousels on Trust Lease. No dependencies.
 (function () {
   var lb = document.querySelector('.lightbox');
