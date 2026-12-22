@@ -160,7 +160,7 @@ about = f"""<section class="about">
 <div class="links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{EMAIL}">Email</a></div>
 </div>
 <div class="main">
-{img("/images/about/0b47bc4f.webp", "Jiin Lee", "photo", 578, 413, lazy=False)}
+{img("/images/about/profile.webp", "Jiin Lee", "photo", 578, 413, lazy=False)}
 <h2 class="lead">I’m a product designer who designs for the moments when people get lost in unfamiliar systems.</h2>
 <div class="body">
 <p>Most of my work has been in <span class="s">banking and health</span>, where trust and clarity matter most. I’m also drawn to <span class="s">education and the environment</span>, where the same problems show up.</p>
